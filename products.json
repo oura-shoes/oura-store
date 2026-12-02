@@ -1,5 +1,32 @@
 [
   {
+    "id": 1796226007035,
+    "name": "J-08",
+    "cat": "heels",
+    "price": 2900,
+    "img": "images/J-08-1796226007035.jpg",
+    "date": "2026-12-02",
+    "colors": [
+      {
+        "n": "بيج",
+        "hex": "#d4a392",
+        "available": true,
+        "image": "images/J-08-1796226007035.jpg"
+      }
+    ],
+    "sizes": [
+      {
+        "s": 38,
+        "available": true
+      }
+    ],
+    "stock": [
+      [
+        1
+      ]
+    ]
+  },
+  {
     "id": 1795769026155,
     "name": "J-04",
     "cat": "heels",

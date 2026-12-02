@@ -1,5 +1,32 @@
 [
   {
+    "id": 1796226378394,
+    "name": "J-10",
+    "cat": "heels",
+    "price": 2900,
+    "img": "images/J-10-1796226378394.jpg",
+    "date": "2026-12-02",
+    "colors": [
+      {
+        "n": "أسود",
+        "hex": "#000000",
+        "available": true,
+        "image": "images/J-10-1796226378394.jpg"
+      }
+    ],
+    "sizes": [
+      {
+        "s": 37,
+        "available": true
+      }
+    ],
+    "stock": [
+      [
+        1
+      ]
+    ]
+  },
+  {
     "id": 1795769026155,
     "name": "J-04",
     "cat": "heels",

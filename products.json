@@ -75,33 +75,6 @@
     ]
   },
   {
-    "id": 1795769258700,
-    "name": "J-02",
-    "cat": "heels",
-    "price": 2900,
-    "img": "images/J-02.jpg",
-    "date": "2026-11-27",
-    "colors": [
-      {
-        "n": "بيج",
-        "hex": "#D8B898",
-        "available": true,
-        "image": "images/J-02.jpg"
-      }
-    ],
-    "sizes": [
-      {
-        "s": 37,
-        "available": true
-      }
-    ],
-    "stock": [
-      [
-        1
-      ]
-    ]
-  },
-  {
     "id": 1795769424547,
     "name": "J-03",
     "cat": "heels",

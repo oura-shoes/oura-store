@@ -1,32 +1,5 @@
 [
   {
-    "id": 1797357616388,
-    "name": "J-15",
-    "cat": "heels",
-    "price": 2900,
-    "img": "images/J-15-1797357616388.jpg",
-    "date": "2026-12-15",
-    "colors": [
-      {
-        "n": "بيج",
-        "hex": "#d4a392",
-        "available": true,
-        "image": "images/J-15-1797357616388.jpg"
-      }
-    ],
-    "sizes": [
-      {
-        "s": 40,
-        "available": true
-      }
-    ],
-    "stock": [
-      [
-        0
-      ]
-    ]
-  },
-  {
     "id": 1797357398746,
     "name": "J-13",
     "cat": "heels",

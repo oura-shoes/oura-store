@@ -697,5 +697,53 @@ document.addEventListener('change',e=>{
 
 colorOpts();render();updCart();syncProductsFromRepo();
 </script>
+ <style>
+.vis{display:flex;gap:8px;margin-top:8px;text-align:center;font-size:13px}
+.vis div{flex:1;background:var(--card);border-radius:8px;padding:8px}
+.vis b{display:block;font-size:22px}
+</style>
+<script>
+/* ===== VISITOR COUNTER ===== */
+(()=>{
+ const DB='https://oura-store-1c676-default-rtdb.firebaseio.com/visits';
+ const get=k=>{try{return localStorage.getItem(k)}catch(e){return null}};
+ const set=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
+ const day=(back=0)=>new Intl.DateTimeFormat('en-CA',{timeZone:'Africa/Algiers',year:'numeric',month:'2-digit',day:'2-digit'}).format(Date.now()-back*864e5);
+ let id=get('oura_vid');
+ if(!id){id='v'+Date.now().toString(36)+Math.random().toString(36).slice(2,10);set('oura_vid',id)}
+ const mine=()=>`${DB}/${day()}/${id}.json`;
+
+ async function track(){
+  if(get('oura_is_admin')||get('oura_last_visit')===day())return;
+  try{const r=await fetch(mine(),{method:'PUT',body:'true'});if(r.ok)set('oura_last_visit',day())}catch(e){}
+ }
+
+ async function show(box){
+  try{
+   /* جهاز صاحبة المتجر لا يُحتسب */
+   set('oura_is_admin','1');
+   await fetch(mine(),{method:'DELETE'}).catch(()=>{});
+   const r=await fetch(`${DB}.json?orderBy=%22%24key%22&startAt=%22${day(29)}%22`,{cache:'no-store'});
+   if(!r.ok)throw 0;
+   const data=(await r.json())||{};
+   box.innerHTML=[['اليوم',1],['آخر 7 أيام',7],['آخر 30 يوماً',30]].map(([name,n])=>{
+    const ids=new Set();
+    for(let i=0;i<n;i++)Object.keys(data[day(i)]||{}).forEach(x=>ids.add(x));
+    return `<div><b>${ids.size}</b>${name}</div>`;
+   }).join('');
+  }catch(e){box.textContent='تعذّر تحميل عدد الزوار. تأكدي من الاتصال ومن قواعد Firebase.'}
+ }
+
+ /* يضيف خانة الزوار كلما فُتحت لوحة الإدارة */
+ const sheet=document.getElementById('sheet');
+ new MutationObserver(()=>{
+  if(!sheet.querySelector('#aPublish')||sheet.querySelector('#visits'))return;
+  sheet.querySelector('h2').insertAdjacentHTML('afterend','<div class="gh-box"><b>👀 الزوار</b><div id="visits" class="vis">جارٍ التحميل...</div></div>');
+  show(sheet.querySelector('#visits'));
+ }).observe(sheet,{childList:true});
+
+ track();
+})();
+</script>
 </body>
 </html>
